@@ -1,10 +1,10 @@
+[**简体中文**](https://github.com/chengshu228/Computational_Communication_NLP/blob/main/README.md)　|　[English](https://github.com/chengshu228/Computational_Communication_NLP/blob/main/README.en.md)
+
 # 公众评论中的讨论主题与情绪
 
 一批中文评论在讨论什么？不同主题下的情绪分布是否相同？这个项目用 **Jieba 分词、LDA 主题模型和 SnowNLP 情感评分**，把原始 JSON 转换为主题权重、分组文本和情绪分布图。
 
-[主题建模](main.py) · [分主题情感分析](sentiment_class.py) · [文本处理函数](utils.py) · [English guide](#english-guide) · [项目介绍](https://chengshu228.github.io/projects/nlp/) · [Project overview](https://chengshu228.github.io/en/projects/nlp/)
-
-*Chinese public-comment analysis with topic modeling and sentiment scoring. The repository contains the analysis scripts. The original posts are excluded.*
+[主题建模](main.py) · [分主题情感分析](sentiment_class.py) · [文本处理函数](utils.py) · [项目介绍](https://chengshu228.github.io/projects/nlp/)
 
 ## 从原始评论到分析结果
 
@@ -26,15 +26,13 @@
 - 建立 `data/`、`model/`、`figure/`，补齐停用词表和词云背景图。脚本使用 Windows 路径与本地中文字体。
 - 依赖包括 scikit-learn、Jieba、SnowNLP、WordCloud 和 pyLDAvis。原代码引用 `pyLDAvis.sklearn`，安装时需核对接口兼容性。
 
-## English guide
+## 用两条样本检查提取结果
 
-Use a small authorized or synthetic sample to check document boundaries before fitting a model. For example, create a UTF-8 `data/merge.json` with these two lines in a working copy.
+把下列内容保存为工作副本中的 `data/merge.json`。每条评论末尾的换行符能让提取后的两条记录保持独立。
 
 ```jsonl
 {"comments":"新车站让上班方便了。\n"}
 {"comments":"晚高峰的换乘通道太挤了。\n"}
 ```
 
-[comments.py](comments.py) writes each field directly, so the escaped line breaks keep the two comments separate. Adjust the Windows paths on other platforms and verify that `data/comments.txt` has two lines. This fixture tests extraction only.
-
-For topic modeling, prepare the stopword list, mask image and output folders, then inspect [main.py](main.py). It evaluates two to four topics and subsequently loads a four-topic model. Review representative comments before interpreting [sentiment by topic](sentiment_class.py). The repository excludes the original posts.
+运行 [comments.py](comments.py) 后，确认 `data/comments.txt` 中有两行。这一步只验证文本提取，主题分析需要另外准备语料和词表。
